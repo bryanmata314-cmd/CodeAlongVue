@@ -11,25 +11,17 @@
     <h1>Scenario 2: Watch a property in "ref(object)"</h1>
     <h2>Name: {{ wizard1.name }}</h2>
     <h2>Wand: {{ wizard1.wand }}</h2>
-    <button @click="wizard1.name = wizard1.name.toUpperCase()">
-      Change name to upper case
-    </button>
+    <button @click="wizard1.name = wizard1.name.toUpperCase()">Change name to upper case</button>
     <button @click="changeWizard1Wand">Change wand</button>
-    <button @click="wizard1.wand.core = 'Unicorn hair'">
-      Change wand core
-    </button>
+    <button @click="wizard1.wand.core = 'Unicorn hair'">Change wand core</button>
   </div>
 
   <div class="card">
     <h1>Scenario 3: Watch a "ref(object)"</h1>
     <h2>Name: {{ wizard2.name }}</h2>
     <h2>Wand: {{ wizard2.wand }}</h2>
-    <button @click="wizard2.name = wizard2.name.toUpperCase()">
-      Change name to upper case
-    </button>
-    <button @click="wizard2.wand.core = 'Phoenix feather'">
-      Change wand core
-    </button>
+    <button @click="wizard2.name = wizard2.name.toUpperCase()">Change name to upper case</button>
+    <button @click="wizard2.wand.core = 'Phoenix feather'">Change wand core</button>
     <button @click="changeWizard">Change wizard</button>
   </div>
 </template>
@@ -38,12 +30,9 @@
 import { ref, watch } from 'vue'
 
 let message = ref('Hello, Watchers!')
-
-// Scenario 1: Watch a ref(primitive value), this is a common scenario.
 let number = ref(1)
 
 const stopWatch = watch(number, (newValue, oldValue) => {
-  // A callback function, called when number is changed.
   console.log(
     'Watch a ref(primitive value): number changes',
     newValue,
@@ -54,7 +43,6 @@ const stopWatch = watch(number, (newValue, oldValue) => {
   }
 })
 
-// Scenario 2: Watch a property in a ref(object)
 let wizard1 = ref({
   id: 1001,
   name: 'Harry Potter',
@@ -96,7 +84,6 @@ watch(
   { deep: true }
 )
 
-// Scenario 3: Watch a ref(object)
 let wizard2 = ref({
   id: 1003,
   name: 'Ron Weasley',
@@ -129,7 +116,6 @@ watch(
   { deep: true }
 )
 
-// Scenario 4: Watch an array of ref(primitive value), a property of a ref(object), and a ref(object)
 watch(
   [number, () => wizard1.value.name, wizard2],
   (newValue, oldValue) => {
