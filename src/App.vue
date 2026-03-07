@@ -1,80 +1,43 @@
 <template>
-    <div class="card">
-    <h2>Message: {{ message }}</h2>
-    <h2>Number: {{ number }}</h2>
-    <button @click="changeMessageToUpperCase">
-      Change message to upper case
-    </button>
-    <button @click="incrementNumber">Increment number</button>
-  </div>
-  <div class="card">
-    <h2>Name: {{ wizard.name }}</h2>
-    <h2>Wand: {{ wizard.wand }}</h2>
-    <button @click="changeNameToUpperCase">Change name to upper case</button>
-    <button @click="changeWandCore">Change wand core</button>
-    <button @click="changeWizard">Change wizard</button>
-  </div>
-  <div class="card">
-    <h2>Array: {{ wizards }}</h2>
-    <button @click="wizards.push('Draco')">Add a new wizard</button>
-  </div>
+  <h1>{{ message }}</h1>
+  <button @click="sortUsersByAge">Sort users by age</button>
+  <button @click="hideInactiveUsers">Hide inactive users</button>
+  <button @click="showFirstTwoUsers">Show first two users</button>
+  <ul>
+    <li v-for="(user, index) in users" :key="user.id">
+      {{ index }} - {{ user.id }} - {{ user.name }} - {{ user.age }} -
+      {{ user.isActive }}
+    </li>
+  </ul>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-let message = ref('Hello, Reactivity!')
-let number = ref(1)
+let message = ref('Hello, Array Change Detection!')
 
-function changeMessageToUpperCase() {
-  message.value = message.value.toUpperCase()
-  console.log(message.value)
-}
-function incrementNumber() {
-  number.value += 1
-  console.log(number.value)
-}
+const users = ref([
+  { id: 1001, name: 'John Smith', age: 26, isActive: false },
+  { id: 1002, name: 'Tom Doe', age: 16, isActive: false },
+  { id: 1003, name: 'Frankin Wong', age: 18, isActive: true }
+])
 
-let wizard = ref({
-  id: 1001,
-  name: 'Harry Potter',
-  house: 'Gryffindor',
-  age: 17,
-  wand:{
-    core: 'Phoenix feather',
-    wood: 'Holy'
-  }
-})
-
-function changeNameToUpperCase(){
-  wizard.value.name = wizard.value.name.toUpperCase()
+function sortUsersByAge() {
+  users.value.sort((a, b) => a.age - b.age)
 }
 
-function changeWandCore(){
-  wizard.value.wand.core = 'Unicorn hair'
+function hideInactiveUsers() {
+  users.value = users.value.filter((user) => user.isActive)
 }
 
-function changeWizard(){
-  wizard.value = {
-  id: 1002,
-  name: 'Hermione Granger',
-  house: 'Gryffindor',
-  age: 17,
-  wand:{
-    core: 'Dragon heartstring',
-    wood: 'Vine'
-    }
-  }
+function showFirstTwoUsers() {
+  users.value = users.value.slice(0, 2)
 }
-
-let wizards = ref(['Harry', 'Hermione', 'Ron'])
 </script>
 
 <style scoped>
-.card {
-  background-color: purple;
-  color: white;
-  padding: 20px 10px;
-  margin-bottom: 10px;
+.inactive {
+  color: red;
+  text-decoration: line-through;
 }
 </style>
