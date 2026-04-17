@@ -1,27 +1,20 @@
-
 <template>
-  <BaseLayout>
-    <template #header>
-      <h1>Here might be a page title.</h1>
-    </template>
-
-
-    <template #main>
-      <p>A paragraph of the main content.</p>
-      <p>And another one.</p>
-    </template>
-
-
-    <template #footer>
-      <p>Here's some contact info.</p>
-    </template>
-  </BaseLayout>
-
-
+  <div class="app">
+    <Navigation></Navigation>
+    <router-view></router-view>
+  </div>
 </template>
 
 <script setup>
-import BaseLayout from './BaseLayout.vue'
+import Navigation from '@/components/Navigation.vue';
+
 </script>
 
-<style scoped></style>
+<style lang="scss" scoped>
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+</style>
+
